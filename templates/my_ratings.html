@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MY RATINGS</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+/* NAVBAR */
+.navbar {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar a:hover {
+    color: #00ffcc;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+.header h1 {
+    letter-spacing: 2px;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* CARD */
+.card {
+    background: white;
+    width: 250px;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* TEXT */
+.food-name {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.meal-type {
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* STAR RATING */
+.stars {
+    color: #ff9800;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* COMMENT */
+.comment {
+    font-style: italic;
+    color: #444;
+    margin-top: 10px;
+}
+
+/* EMPTY MESSAGE */
+.empty {
+    color: white;
+    font-size: 18px;
+    margin-top: 50px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-size: 12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="/">HOME</a>
+    <a href="/my_ratings">MY RATINGS</a>
+    <a href="/admin">ADMIN PANEL</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>📊 MY FOOD RATINGS</h1>
+</div>
+
+<!-- CONTENT -->
+{% if ratings %}
+<div class="container">
+
+{% for r in ratings %}
+<div class="card">
+
+    <div class="food-name">{{ r[0].upper() }}</div>
+    <div class="meal-type">{{ r[1].upper() }}</div>
+
+    <div class="stars">
+        {% for i in range(r[2]) %}★{% endfor %}
+        {% for i in range(5 - r[2]) %}☆{% endfor %}
+    </div>
+
+    <div class="comment">
+        "{{ r[3] }}"
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% else %}
+<div class="empty">
+    NO RATINGS YET
+</div>
+{% endif %}
+
+<!-- FOOTER -->
+<div class="footer">
+    SMART MESS SYSTEM © 2026
+</div>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SMART MESS SYSTEM</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #1f4037, #99f2c8);
+}
+
+/* NAVBAR */
+.navbar {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.navbar a:hover {
+    color: #00ffcc;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+/* SECTION */
+.section {
+    margin: 20px;
+}
+
+.section h2 {
+    color: white;
+    letter-spacing: 2px;
+}
+
+/* CARDS */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 230px;
+    margin: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* TEXT */
+.food-name {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* FORM */
+input {
+    width: 90%;
+    padding: 6px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+button {
+    background: #28a745;
+    color: white;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-size: 12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="/">HOME</a>
+    <a href="/my_ratings">MY RATINGS</a>
+    <a href="/admin">ADMIN PANEL</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>🍽️ TODAY'S MESS MENU</h1>
+</div>
+
+<!-- MENU SECTIONS -->
+{% for meal, items in menu.items() %}
+<div class="section">
+    <h2>{{ meal.upper() }}</h2>
+
+    <div class="container">
+    {% for item in items %}
+    <div class="card">
+
+        <div class="food-name">{{ item[1].upper() }}</div>
+
+        <form method="POST" action="/rate">
+            <input type="hidden" name="user_id" value="1">
+            <input type="hidden" name="food_id" value="{{ item[0] }}">
+
+            ⭐ <input type="number" name="rating" min="1" max="5" placeholder="RATE" required>
+
+            💬 <input type="text" name="comment" placeholder="COMMENT">
+
+            <button>SUBMIT</button>
+        </form>
+
+    </div>
+    {% endfor %}
+    </div>
+
+</div>
+{% endfor %}
+
+<!-- FOOTER -->
+<div class="footer">
+    SMART MESS SYSTEM © 2026
+</div>
+
+</body>
+</html>

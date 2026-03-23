@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stats</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    text-align: center;
+    color: white;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    color: black;
+    width: 250px;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.top {
+    border: 3px solid gold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Food Statistics</h1>
+
+<div class="container">
+
+{% for s in stats %}
+<div class="card {% if loop.index==1 %}top{% endif %}">
+<h3>{{ s[0] }}</h3>
+<p>{{ s[1] }}</p>
+<p>⭐ {{ s[2] }}</p>
+<p>{{ s[3] }} ratings</p>
+{% if loop.index==1 %}
+<p>Top Rated</p>
+{% endif %}
+</div>
+{% endfor %}
+
+</div>
+
+<a href="/admin">Back</a>
+
+</body>
+</html>

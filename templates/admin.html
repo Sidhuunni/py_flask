@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+}
+
+.header {
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    color: black;
+    width: 220px;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    margin-top: 10px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+👨‍🍳 Smart Mess Admin Dashboard
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>➕ Add Menu</h3>
+<p>Add daily food items</p>
+<a class="btn" href="/add_menu?key=admin123">Open</a>
+</div>
+
+<div class="card">
+<h3>📋 View Menu</h3>
+<p>Edit or delete items</p>
+<a class="btn" href="/view_menu?key=admin123">Open</a>
+</div>
+
+<div class="card">
+<h3>📊 Statistics</h3>
+<p>View food ratings</p>
+<a class="btn" href="/stats?key=admin123">Open</a>
+</div>
+
+<div class="card">
+<h3>🗑️ Clear Menu</h3>
+<p>Delete today's menu</p>
+<a class="btn" href="/clear_menu?key=admin123">Clear</a>
+</div>
+
+</div>
+
+<div class="footer">
+<a href="/" class="btn">🏠 Back to Home</a>
+</div>
+
+</body>
+</html>

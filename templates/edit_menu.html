@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Menu</title>
+<style>
+body {
+    font-family: Arial;
+    background: #e3f2fd;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    width: 300px;
+    margin: 100px auto;
+    border-radius: 10px;
+}
+
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Edit Menu</h2>
+
+<form method="POST">
+<input type="text" name="food_name" value="{{ item[1] }}">
+
+<select name="meal_type">
+<option {% if item[2]=='breakfast' %}selected{% endif %}>breakfast</option>
+<option {% if item[2]=='lunch' %}selected{% endif %}>lunch</option>
+<option {% if item[2]=='snacks' %}selected{% endif %}>snacks</option>
+<option {% if item[2]=='dinner' %}selected{% endif %}>dinner</option>
+</select>
+
+<button>Update</button>
+</form>
+
+</div>
+
+</body>
+</html>

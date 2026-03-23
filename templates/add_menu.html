@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Menu</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    text-align: center;
+}
+
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 6px;
+}
+
+button {
+    background: #28a745;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+}
+
+button:hover {
+    background: #218838;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Add Menu Item</h2>
+
+<form method="POST">
+<input type="text" name="food_name" placeholder="Food Name" required>
+
+<select name="meal_type">
+<option>breakfast</option>
+<option>lunch</option>
+<option>snacks</option>
+<option>dinner</option>
+</select>
+
+<button>Add Item</button>
+</form>
+
+<a href="/admin">Back</a>
+
+</div>
+
+</body>
+</html>
