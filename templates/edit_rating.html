@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Rating</title>
+<style>
+body { font-family: Arial; background: #e3f2fd; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+.card { background:white; padding:25px; border-radius:10px; width:300px; text-align:center; }
+input, button { width:90%; padding:10px; margin:10px 0; border-radius:6px; }
+button { background:#007bff; color:white; border:none; cursor:pointer; }
+button:hover { background:#0056b3; }
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Edit Rating</h2>
+<form method="POST">
+⭐ <input type="number" name="rating" min="1" max="5" value="{{ rating[0] }}" required>
+💬 <input type="text" name="comment" value="{{ rating[1] }}">
+<button>Update</button>
+</form>
+<a href="/my_ratings">Back</a>
+</div>
+</body>
+</html>

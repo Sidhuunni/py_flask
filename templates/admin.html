@@ -1,107 +1,81 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Admin Dashboard</title>
-<style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: linear-gradient(to right, #141e30, #243b55);
-    color: white;
-}
-
-.header {
-    padding: 20px;
-    text-align: center;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.card {
-    background: white;
-    color: black;
-    width: 220px;
-    margin: 15px;
-    padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 0 15px rgba(0,0,0,0.3);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: scale(1.05);
-}
-
-.card h3 {
-    margin-bottom: 10px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 10px 15px;
-    margin-top: 10px;
-    background: #007bff;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-}
-
-.btn:hover {
-    background: #0056b3;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 40px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Manager | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --admin-dark: #1a202c; --admin-accent: #dc3545; --admin-blue: #3182ce; --bg-light: #f7fafc; }
+        body { margin: 0; font-family: 'Outfit', sans-serif; background-color: var(--bg-light); color: #2d3748;}
+        .navbar { background: var(--admin-dark); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .nav-brand { font-weight: 800; font-size: 24px; color: var(--admin-accent); }
+        .logout-btn { background: rgba(255,255,255,0.1); color: white; text-decoration: none; padding: 8px 18px; border-radius: 20px; font-weight: 600; font-size: 14px;}
+        .header { text-align: center; padding: 50px 20px; background: white; border-bottom: 1px solid #e2e8f0;}
+        .header h1 { margin: 0; font-size: 32px; font-weight: 800; color: var(--admin-dark); }
+        .dashboard-grid { max-width: 1000px; margin: 40px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 0 20px; }
+        .admin-card { background: white; padding: 35px 25px; border-radius: 20px; text-align: center; text-decoration: none; color: inherit; border: 1px solid #edf2f7; display: flex; flex-direction: column; align-items: center; transition: 0.3s;}
+        .admin-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .icon-box { width: 70px; height: 70px; background: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 20px;}
+        .admin-card h3 { margin: 0; font-size: 20px; font-weight: 700; color: var(--admin-dark); }
+    </style>
 </head>
-
 <body>
 
-<div class="header">
-👨‍🍳 Smart Mess Admin Dashboard
-</div>
+    <div class="navbar">
+        <div class="nav-brand">SmartMess.ADMIN</div>
+        <a href="/logout" class="logout-btn">Secure Logout</a>
+    </div>
 
-<div class="container">
+    <div class="header">
+        <h1>Welcome Back, Mess Manager</h1>
+        <p style="color: #718096;">System Overview & Control Panel</p>
+    </div>
 
-<div class="card">
-<h3>➕ Add Menu</h3>
-<p>Add daily food items</p>
-<a class="btn" href="/add_menu?key=admin123">Open</a>
-</div>
+    <div class="dashboard-grid">
+        <a href="/add_menu" class="admin-card">
+            <div class="icon-box">📅</div>
+            <h3>Schedule Menu</h3>
+            <p style="color: #718096; font-size: 14px;">Plan and schedule food items for specific dates.</p>
+        </a>
+        <a href="/view_menu" class="admin-card">
+            <div class="icon-box">📋</div>
+            <h3>Menu Overview</h3>
+            <p style="color: #718096; font-size: 14px;">View, edit, or remove items from the calendar.</p>
+        </a>
+        <a href="/manage_students" class="admin-card">
+            <div class="icon-box">👨‍🎓</div>
+            <h3>Student Ledger</h3>
+            <p style="color: #718096; font-size: 14px;">Track balances, dues, and student accounts.</p>
+        </a>
+        <a href="/stats" class="admin-card">
+            <div class="icon-box">📈</div>
+            <h3>Food Intelligence</h3>
+            <p style="color: #718096; font-size: 14px;">Analyze top-rated dishes and popularity trends.</p>
+        </a>
+    </div>
 
-<div class="card">
-<h3>📋 View Menu</h3>
-<p>Edit or delete items</p>
-<a class="btn" href="/view_menu?key=admin123">Open</a>
-</div>
+    <div style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+        <h2 style="color: var(--admin-dark); font-weight: 800; border-bottom: 3px solid var(--admin-accent); padding-bottom: 10px; display: inline-block;">👨‍🍳 Live Kitchen Headcount (Today)</h2>
+        <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-top: 20px;">
+            {% if headcount %}
+                {% for item in headcount %}
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #edf2f7;">
+                    <span style="font-size: 18px; font-weight: 600; color: #2d3748;">{{ item.food_name }}</span>
+                    <span style="background: var(--admin-blue); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 800; font-size: 16px;">
+                        {{ item.expected_plates }} Plates Booked
+                    </span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #718096; text-align: center; font-size: 16px; padding: 20px;">No meals scheduled for today yet.</p>
+            {% endif %}
+        </div>
+    </div>
 
-<div class="card">
-<h3>📊 Statistics</h3>
-<p>View food ratings</p>
-<a class="btn" href="/stats?key=admin123">Open</a>
-</div>
-
-<div class="card">
-<h3>🗑️ Clear Menu</h3>
-<p>Delete today's menu</p>
-<a class="btn" href="/clear_menu?key=admin123">Clear</a>
-</div>
-
-</div>
-
-<div class="footer">
-<a href="/" class="btn">🏠 Back to Home</a>
-</div>
+    <div style="text-align: center; margin: 40px 0;">
+        <a href="/" style="color: var(--admin-blue); text-decoration: none; font-weight: 600;">🏠 View Dashboard as Student</a>
+    </div>
 
 </body>
 </html>

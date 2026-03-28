@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Gateway</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: white; }
+        .card { background: #111; padding: 40px 30px; border-radius: 12px; width: 90%; max-width: 350px; text-align: center; border: 1px solid #333; box-shadow: 0 4px 30px rgba(255,0,0,0.2); }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #444; background: #222; color: white; border-radius: 6px; box-sizing: border-box; }
+        button { background: #dc3545; color: white; padding: 12px; width: 100%; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;}
+        button:hover { background: #c82333; }
+        .alert { background: #ff4c4c; color: white; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+        h2 { color: #dc3545; margin-top: 0;}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔐 Admin Gateway</h2>
+        <p style="color: #888; font-size: 14px; margin-bottom: 25px;">Restricted Access</p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form action="/admin_login" method="POST">
+            <input type="email" name="email" placeholder="Admin Email" required>
+            <input type="password" name="password" placeholder="Admin Password" required>
+            <button type="submit">Authenticate</button>
+        </form>
+        <a href="/login" style="color: #666; font-size: 12px; display: block; margin-top: 20px; text-decoration: none;">← Back to Student Login</a>
+    </div>
+</body>
+</html>

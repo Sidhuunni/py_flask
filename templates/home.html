@@ -1,164 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>SMART MESS SYSTEM</title>
-
-<style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: linear-gradient(to right, #1f4037, #99f2c8);
-}
-
-/* NAVBAR */
-.navbar {
-    background: #111;
-    padding: 15px;
-    text-align: center;
-}
-
-.navbar a {
-    color: white;
-    margin: 15px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 14px;
-    letter-spacing: 1px;
-}
-
-.navbar a:hover {
-    color: #00ffcc;
-}
-
-/* HEADER */
-.header {
-    text-align: center;
-    padding: 20px;
-    color: white;
-}
-
-.header h1 {
-    font-size: 32px;
-    letter-spacing: 2px;
-}
-
-/* SECTION */
-.section {
-    margin: 20px;
-}
-
-.section h2 {
-    color: white;
-    letter-spacing: 2px;
-}
-
-/* CARDS */
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.card {
-    background: white;
-    width: 230px;
-    margin: 12px;
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 0 15px rgba(0,0,0,0.2);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-/* TEXT */
-.food-name {
-    font-size: 18px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-/* FORM */
-input {
-    width: 90%;
-    padding: 6px;
-    margin: 5px;
-    border-radius: 5px;
-}
-
-button {
-    background: #28a745;
-    color: white;
-    padding: 7px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #218838;
-}
-
-/* FOOTER */
-.footer {
-    text-align: center;
-    padding: 20px;
-    color: white;
-    font-size: 12px;
-}
-</style>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Mess Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Outfit', sans-serif; background: #f8f9fa; color: #212529; }
+        .navbar { background: #ffffff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .nav-brand { font-weight: 800; font-size: 22px; color: #ff6b6b; text-decoration: none;}
+        .nav-links a { color: #495057; margin-left: 20px; text-decoration: none; font-weight: 600; font-size: 15px; transition: color 0.3s;}
+        .hero { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;}
+        .meal-section { max-width: 1100px; margin: 40px auto; padding: 0 20px;}
+        .meal-title { color: #343a40; text-transform: uppercase; font-size: 26px; font-weight: 800; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;}
+        .meal-title::after { content: ""; flex: 1; height: 3px; background: #e9ecef; border-radius: 5px;}
+        .container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: white; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; border: 1px solid rgba(0,0,0,0.02); }
+        .food-name { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+        .price { color: #20c997; font-size: 22px; font-weight: 800; margin-bottom: 25px; background: rgba(32, 201, 151, 0.1); display: inline-block; padding: 8px 20px; border-radius: 30px;}
+        .book-btn { background: #339af0; color: white; padding: 14px; width: 100%; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-family: 'Outfit';}
+        .empty-menu { text-align: center; margin: 80px 20px; padding: 50px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);}
+        .alert { background: #20c997; color: white; padding: 15px; text-align: center; font-weight: 600; border-radius: 8px; margin: 20px auto; max-width: 600px; }
+        .alert-error { background: #ff4c4c; }
+    </style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
 <div class="navbar">
-    <a href="/">HOME</a>
-    <a href="/my_ratings">MY RATINGS</a>
-    <a href="/admin">ADMIN PANEL</a>
-</div>
-
-<!-- HEADER -->
-<div class="header">
-    <h1>🍽️ TODAY'S MESS MENU</h1>
-</div>
-
-<!-- MENU SECTIONS -->
-{% for meal, items in menu.items() %}
-<div class="section">
-    <h2>{{ meal.upper() }}</h2>
-
-    <div class="container">
-    {% for item in items %}
-    <div class="card">
-
-        <div class="food-name">{{ item[1].upper() }}</div>
-
-        <form method="POST" action="/rate">
-            <input type="hidden" name="user_id" value="1">
-            <input type="hidden" name="food_id" value="{{ item[0] }}">
-
-            ⭐ <input type="number" name="rating" min="1" max="5" placeholder="RATE" required>
-
-            💬 <input type="text" name="comment" placeholder="COMMENT">
-
-            <button>SUBMIT</button>
-        </form>
-
+    <a href="/" class="nav-brand">SmartMess.</a>
+    <div class="nav-links">
+        <a href="/">Menu</a>
+        {% if session.role == 'student' %} <a href="/profile">Wallet & Profile</a> {% endif %}
+        {% if session.role == 'admin' %} <a href="/admin">Admin Dashboard</a> {% endif %}
+        <a href="/logout" style="color:#dc3545;">Logout</a>
     </div>
+</div>
+
+<div class="hero">
+    <h1 style="color: #343a40; font-size: 40px; margin-bottom: 10px;">Today's Delights</h1>
+    <p style="color: #495057; font-size: 18px; font-weight: 600;">Freshly scheduled for {{ now_date }}</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {% if category == 'error' %}alert-error{% endif %}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="meal-section">
+    {% set menu_data = namespace(is_empty=true) %}
+    {% for meal, items in menu.items() %}
+        {% if items|length > 0 %}
+            {% set menu_data.is_empty = false %}
+        {% endif %}
     {% endfor %}
-    </div>
 
-</div>
-{% endfor %}
-
-<!-- FOOTER -->
-<div class="footer">
-    SMART MESS SYSTEM © 2026
+    {% if menu_data.is_empty %}
+        <div class="empty-menu">
+            <h2>🍽️ No meals scheduled for today.</h2>
+            <p>Admin, please log in to the <b>Admin Dashboard</b> and schedule items for today's date!</p>
+        </div>
+    {% else %}
+        {% for meal, items in menu.items() %}
+            {% if items %}
+            <h2 class="meal-title">{{ meal }}</h2>
+            <div class="container">
+                {% for item in items %}
+                <div class="card">
+                    <div class="food-name">
+                        {% if item.diet_type == 'Veg' %}
+                            <span style="color: #28a745; font-size: 16px;">🟢</span> 
+                        {% else %}
+                            <span style="color: #dc3545; font-size: 16px;">🔴</span> 
+                        {% endif %}
+                        {{ item.food_name }}
+                    </div>
+                    
+                    <div class="price">₹{{ item.price }}</div>
+                    
+                    <form action="/book" method="POST">
+                        <input type="hidden" name="food_id" value="{{ item.food_id }}">
+                        <button type="submit" class="book-btn">Book This Meal</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
 </div>
 
 </body>

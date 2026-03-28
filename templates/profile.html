@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Wallet & Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Outfit', sans-serif; background: #f8f9fa; color: #212529; }
+        .navbar { background: #ffffff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .nav-brand { font-size: 22px; font-weight: 800; color: #38b2ac; text-decoration: none;}
+        .navbar a { color: #495057; text-decoration: none; margin-left: 20px; font-weight: 600; transition: 0.3s; }
+        .header { text-align: center; padding: 50px 20px 80px; background: linear-gradient(135deg, #38b2ac, #319795); color: white; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;}
+        .header h1 { margin: 0; font-size: 36px; font-weight: 800; }
+        .dashboard-container { max-width: 900px; margin: -50px auto 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 20px; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center; }
+        .balance-amount { font-size: 48px; color: #20c997; font-weight: 800; margin: 10px 0; }
+        .recharge-input { width: 100%; padding: 15px; font-size: 18px; border-radius: 12px; border: 2px solid #edf2f7; box-sizing: border-box; text-align: center; margin-bottom: 15px;}
+        .recharge-btn { background: #1a202c; color: white; padding: 15px; width: 100%; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 16px;}
+        .history-section { max-width: 900px; margin: 0 auto; padding: 0 20px 40px; }
+        .history-card { background: white; padding: 20px; border-radius: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-left: 5px solid #ff6b6b; }
+        .alert { text-align: center; padding: 15px; font-weight: 600; color: white; margin: 20px auto; width: 90%; max-width: 600px; border-radius: 10px; }
+        @media(max-width: 768px) { .dashboard-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/" class="nav-brand">SmartMess.</a>
+    <div>
+        <a href="/">Menu Dashboard</a>
+        <a href="/profile" style="color: #38b2ac;">Wallet & Profile</a>
+        <a href="/logout" style="color: #fa5252;">Logout</a>
+    </div>
+</div>
+
+<div class="header">
+    <h1>{{ user.name }}</h1>
+    <p style="opacity: 0.9;">Reg No: {{ user.reg_no or 'N/A' }} | {{ user.email }}</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert" style="{% if category == 'error' %}background:#fa5252;{% else %}background:#20c997;{% endif %}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="dashboard-container">
+    <div class="card">
+        <h3 style="color: #718096; margin-top: 0;">Current Balance</h3>
+        <div class="balance-amount">₹{{ user.current_balance or 0 }}</div>
+        {% if user.current_balance == None or user.current_balance < 100 %}
+            <p style="color: #fa5252; font-weight: 600; background: #fff5f5; padding: 8px; border-radius: 8px;">⚠️ Low Balance Warning</p>
+        {% else %}
+            <p style="color: #20c997; font-weight: 600; background: #e6fffa; padding: 8px; border-radius: 8px;">✅ Account Healthy</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3 style="color: #718096; margin-top: 0;">Quick Recharge</h3>
+        <form action="/recharge" method="POST">
+            <input type="number" name="amount" class="recharge-input" min="10" max="5000" placeholder="Enter Amount (₹)" required>
+            <button type="submit" class="recharge-btn">Proceed to Pay</button>
+        </form>
+    </div>
+</div>
+
+<div class="history-section">
+    <h2 style="color: #343a40;">Meal History</h2>
+    {% if history %}
+        {% for log in history %}
+        <div class="history-card">
+            <div>
+                <strong style="font-size: 20px; color: #1a202c;">{{ log.food_name }}</strong>
+                <p style="margin: 5px 0 0 0; color: #718096;">📅 {{ log.meal_date }}</p>
+            </div>
+            <div style="font-weight: 800; color: #dc3545; font-size: 20px;">- ₹{{ log.total_cost }}</div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 40px; background: white; border-radius: 15px;">
+            <h3 style="color: #adb5bd;">No meals booked yet.</h3>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

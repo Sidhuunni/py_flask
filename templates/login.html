@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #141e30; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: white; }
+        .card { background: white; padding: 30px; border-radius: 12px; width: 90%; max-width: 350px; text-align: center; color: black; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { background: #28a745; color: white; padding: 12px; width: 100%; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;}
+        button:hover { background: #218838; }
+        a { color: #007bff; text-decoration: none; display: block; margin-top: 15px; font-size: 14px;}
+        .admin-link { color: #dc3545; font-weight: bold; margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px;}
+        .alert { background: #ff4c4c; color: white; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+        .success { background: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>👋 Student Login</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {% if category == 'success' %}success{% endif %}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form action="/login" method="POST">
+            <input type="email" name="email" placeholder="Student Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <a href="/register">New student? Register here</a>
+        
+        <a href="/admin_login" class="admin-link">Staff & Admin Login →</a>
+    </div>
+</body>
+</html>

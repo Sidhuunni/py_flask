@@ -1,58 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Stats</title>
-<style>
-body {
-    font-family: Arial;
-    background: linear-gradient(to right, #36d1dc, #5b86e5);
-    text-align: center;
-    color: white;
-}
-
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.card {
-    background: white;
-    color: black;
-    width: 250px;
-    margin: 15px;
-    padding: 20px;
-    border-radius: 10px;
-}
-
-.top {
-    border: 3px solid gold;
-}
-
-</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food Intelligence | Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --admin-dark: #1a202c; --bg-light: #f7fafc; }
+        body { margin: 0; font-family: 'Outfit', sans-serif; background: var(--bg-light); color: #2d3748; }
+        .navbar { background: var(--admin-dark); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1);}
+        .nav-brand { font-weight: 800; font-size: 24px; color: #dc3545; text-decoration: none;}
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .header-title { font-size: 32px; font-weight: 800; color: var(--admin-dark); border-bottom: 3px solid #dc3545; display: inline-block; padding-bottom: 10px; margin-bottom: 30px;}
+        .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .chart-card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .chart-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; color: #4a5568; text-align: center;}
+        
+        @media(max-width: 800px) { .charts-grid { grid-template-columns: 1fr; } }
+    </style>
 </head>
-
 <body>
 
-<h1>Food Statistics</h1>
+<div class="navbar">
+    <a href="/admin" class="nav-brand">SmartMess.ADMIN</a>
+    <a href="/admin" style="color: white; text-decoration: none; font-weight: 600;">← Back to Dashboard</a>
+</div>
 
 <div class="container">
+    <h1 class="header-title">📈 Food Intelligence Analytics</h1>
 
-{% for s in stats %}
-<div class="card {% if loop.index==1 %}top{% endif %}">
-<h3>{{ s[0] }}</h3>
-<p>{{ s[1] }}</p>
-<p>⭐ {{ s[2] }}</p>
-<p>{{ s[3] }} ratings</p>
-{% if loop.index==1 %}
-<p>Top Rated</p>
-{% endif %}
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-title">🔥 Most Ordered Items (All Time)</div>
+            <canvas id="popularityChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-title">⭐ Top Rated Dishes</div>
+            <canvas id="ratingsChart"></canvas>
+        </div>
+    </div>
 </div>
-{% endfor %}
 
-</div>
+<script>
+    // 1. Inject Python Data into JavaScript safely
+    const popularData = [
+        {% for item in popular_foods %}
+            { name: "{{ item.food_name }}", orders: {{ item.total_orders }} },
+        {% endfor %}
+    ];
 
-<a href="/admin">Back</a>
+    const ratedData = [
+        {% for item in top_foods %}
+            { name: "{{ item.food_name }}", rating: {{ item.avg_rating }} },
+        {% endfor %}
+    ];
+
+    // 2. Draw the Popularity Bar Chart
+    new Chart(document.getElementById('popularityChart'), {
+        type: 'bar',
+        data: {
+            labels: popularData.map(d => d.name),
+            datasets: [{
+                label: 'Total Plates Ordered',
+                data: popularData.map(d => d.orders),
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 2,
+                borderRadius: 5
+            }]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: true } } }
+    });
+
+    // 3. Draw the Ratings Doughnut Chart
+    new Chart(document.getElementById('ratingsChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ratedData.map(d => d.name),
+            datasets: [{
+                data: ratedData.map(d => d.rating),
+                backgroundColor: ['#ff6384', '#36a2eb', '#ffce56', '#4bc0c0', '#9966ff'],
+                hoverOffset: 10
+            }]
+        },
+        options: { responsive: true }
+    });
+</script>
 
 </body>
 </html>

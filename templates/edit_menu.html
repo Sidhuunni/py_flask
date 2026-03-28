@@ -1,54 +1,81 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Edit Menu</title>
+<title>Edit Menu Item</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body {
     font-family: Arial;
-    background: #e3f2fd;
-    text-align: center;
+    background: linear-gradient(to right, #e3f2fd, #90caf9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
 }
 
 .card {
     background: white;
     padding: 25px;
-    width: 300px;
-    margin: 100px auto;
-    border-radius: 10px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    text-align: center;
 }
+
+h2 { margin-bottom: 20px; }
 
 input, select {
     width: 90%;
     padding: 10px;
-    margin: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
 }
 
 button {
     background: #007bff;
     color: white;
-    padding: 10px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover { background: #0056b3; }
+
+a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover { color: #007bff; }
+
+@media screen and (max-width: 600px) {
+    .card { width: 90%; padding: 20px; }
 }
 </style>
 </head>
-
 <body>
 
 <div class="card">
-<h2>Edit Menu</h2>
+<h2>✏️ Edit Menu Item</h2>
 
 <form method="POST">
-<input type="text" name="food_name" value="{{ item[1] }}">
-
+<input type="text" name="food_name" value="{{ item.food_name }}" required>
 <select name="meal_type">
-<option {% if item[2]=='breakfast' %}selected{% endif %}>breakfast</option>
-<option {% if item[2]=='lunch' %}selected{% endif %}>lunch</option>
-<option {% if item[2]=='snacks' %}selected{% endif %}>snacks</option>
-<option {% if item[2]=='dinner' %}selected{% endif %}>dinner</option>
+    <option {% if item.meal_type=='breakfast' %}selected{% endif %}>breakfast</option>
+    <option {% if item.meal_type=='lunch' %}selected{% endif %}>lunch</option>
+    <option {% if item.meal_type=='snacks' %}selected{% endif %}>snacks</option>
+    <option {% if item.meal_type=='dinner' %}selected{% endif %}>dinner</option>
 </select>
-
-<button>Update</button>
+<button>Update Item</button>
 </form>
 
+<a href="/view_menu?key=admin123">🏠 Back to Menu</a>
 </div>
 
 </body>
